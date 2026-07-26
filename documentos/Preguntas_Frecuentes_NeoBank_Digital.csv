@@ -1,0 +1,25 @@
+﻿categoria,pregunta,respuesta
+Cuenta,¿Cómo abro una cuenta?,"La cuenta se abre desde la aplicación de NeoBank Digital. La persona debe ser mayor de 18 años, completar sus datos y superar la validación de identidad."
+Cuenta,¿Cuántas cuentas puede tener una persona?,Cada persona puede tener una única cuenta activa en NeoBank Digital.
+Cuenta,¿Cómo cierro mi cuenta?,"La persona titular puede solicitar el cierre desde la aplicación o por los canales oficiales. Antes debe retirar el saldo, cancelar obligaciones pendientes y resolver reclamos en curso."
+Cuenta,¿Cuánto tarda el cierre de la cuenta?,"Una vez completadas las verificaciones, el cierre se procesa dentro de los diez días hábiles."
+Seguridad,¿Qué hago si pierdo o me roban el celular?,"Debes cambiar la contraseña, cerrar todas las sesiones activas, comunicarte con el centro de atención y solicitar el bloqueo temporal de la cuenta si fuera necesario."
+Seguridad,¿NeoBank Digital pide mi contraseña por teléfono?,"No. NeoBank Digital nunca solicita contraseñas, PIN, códigos de verificación ni códigos recibidos por SMS mediante llamadas, mensajes o correos."
+Seguridad,¿Cómo denuncio una operación que no reconozco?,Debes reportarla dentro de las 48 horas posteriores a su detección mediante los canales oficiales. NeoBank Digital iniciará una investigación interna.
+Seguridad,¿Qué es el doble factor de autenticación?,"Es una medida de seguridad que exige una segunda validación adicional a la contraseña, como un código o verificación biométrica."
+Privacidad,¿Qué datos personales recopila NeoBank Digital?,"Recopila datos de identificación, contacto, información financiera y transaccional, información técnica del dispositivo y datos biométricos cuando corresponda."
+Privacidad,¿NeoBank Digital vende mis datos?,No. NeoBank Digital no vende ni alquila datos personales.
+Privacidad,¿Cuánto tiempo conserva mis datos?,"Los datos se conservan mientras la cuenta está activa y durante cinco años después de su cierre, salvo que una obligación legal exija un plazo mayor."
+Privacidad,¿Para qué usa mis datos biométricos?,"Los datos biométricos se utilizan exclusivamente para validar identidad, prevenir suplantaciones y recuperar el acceso a la cuenta. No se utilizan para publicidad."
+Tarifas,¿La cuenta tiene costo de mantenimiento?,No. La cuenta digital básica tiene un costo de mantenimiento mensual de $0.
+Tarifas,¿Cuánto cuesta reponer una tarjeta?,"La reposición por pérdida, robo o daño cuesta $8.500. La reposición por falla de fabricación no tiene costo."
+Tarifas,¿Las transferencias nacionales tienen comisión?,No. Las transferencias nacionales en pesos no tienen comisión.
+Límites,¿Cuál es el límite por transferencia?,El límite estándar por transferencia individual es de $750.000.
+Límites,¿Cuál es el límite diario de transferencias?,El límite estándar diario de transferencias es de $1.500.000.
+Límites,¿Cuál es el límite mensual de transferencias?,El límite estándar mensual de transferencias es de $12.000.000.
+Límites,¿Puedo aumentar mi límite de transferencias?,Sí. Puedes solicitar un aumento desde la aplicación. NeoBank Digital puede requerir validación de identidad y documentación sobre el origen de los fondos.
+Extracciones,¿Cuántas extracciones gratuitas hay por mes?,Hay cuatro extracciones gratuitas por mes en cajeros de la red adherida.
+Extracciones,¿Cuál es el límite diario de extracción?,El límite estándar diario de extracción es de $120.000.
+Tarjetas,¿La primera tarjeta física tiene costo?,No. La primera tarjeta física y su envío estándar tienen costo $0.
+Transferencias,¿Se puede cancelar una transferencia ya acreditada?,No. Una transferencia ya acreditada no puede cancelarse automáticamente; debe iniciarse un reclamo.
+Soporte,¿Dónde puedo comunicarme con NeoBank Digital?,"Los canales oficiales son la aplicación móvil, el sitio web, el correo corporativo y el centro de atención al cliente."
