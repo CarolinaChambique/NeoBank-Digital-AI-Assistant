@@ -1,4 +1,4 @@
-﻿import os, re
+﻿import os, re, base64
 from pathlib import Path
 import gradio as gr
 import pandas as pd
@@ -10,6 +10,8 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 DOC_DIR = Path(__file__).parent / "documentos"
+LOGO_PATH = Path(__file__).parent / "assets" / "neobank-nb-ai-logo.png"
+LOGO_DATA = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
 OUT = "No encontré esa información en la documentación disponible."
 
 def cargar_documentos():
@@ -72,6 +74,8 @@ html,body{min-height:100%;background:radial-gradient(circle at 15% 0,#32164f 0,t
 .gradio-container{position:relative;z-index:2;max-width:1120px!important;margin:auto!important;padding:26px!important;background:transparent!important}
 #hero{background:linear-gradient(135deg,rgba(82,31,121,.94),rgba(92,37,61,.9));border:1px solid rgba(255,129,38,.48);border-radius:26px;padding:30px 34px;box-shadow:0 24px 80px #0009,0 0 45px rgba(139,92,246,.15);backdrop-filter:blur(18px)}
 #hero h1{font-size:clamp(30px,4vw,48px);margin:0 0 8px}.accent{color:var(--orange)}
+.brand-title{display:flex;align-items:center;gap:16px}.brand-logo{width:clamp(58px,7vw,82px);height:clamp(58px,7vw,82px);object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.quick-title{display:flex;align-items:center;gap:10px;margin:14px 4px 9px;color:#f7eaff;font-size:15px;font-weight:750;letter-spacing:.02em}.quick-title .spark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#ff7a18);box-shadow:0 7px 20px rgba(255,122,24,.24)}
 #chat{border:1px solid rgba(139,92,246,.48)!important;border-radius:22px!important;background:linear-gradient(160deg,rgba(18,29,52,.95),rgba(17,10,28,.95))!important;box-shadow:0 18px 55px #0007}
 #composer{position:sticky;bottom:10px;z-index:6;background:rgba(25,9,38,.94);border:1px solid rgba(139,92,246,.3);padding:11px;border-radius:18px;box-shadow:0 14px 40px #0008;backdrop-filter:blur(16px)}
 #composer button.primary{background:linear-gradient(135deg,#ff8a1f,#f05a0c)!important;border:none!important;color:white!important}
@@ -81,8 +85,8 @@ button:hover{border-color:var(--orange)!important;transform:translateY(-1px)}
 .i1{left:4%;top:18%}.i2{right:7%;top:28%;animation-delay:-3s}.i3{left:10%;bottom:12%;animation-delay:-6s}.i4{right:18%;bottom:10%;animation-delay:-9s}.i5{left:42%;top:8%;animation-delay:-11s}.i6{right:38%;bottom:4%;animation-delay:-13s}.i7{left:2%;top:58%;animation-delay:-5s}.i8{right:3%;top:64%;animation-delay:-8s}
 @keyframes float{0%,100%{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(38px,-55px,0) rotate(14deg)}70%{transform:translate3d(-22px,-22px,0) rotate(-10deg)}}
 """
-HEADER = """<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div><div class='icon i5'>💰</div><div class='icon i6'>💸</div><div class='icon i7'>🪙</div><div class='icon i8'>💎</div>
-<section id='hero'><h1>🏦 NeoBank Digital <span class='accent'>AI Assistant</span></h1>
+HEADER = f"""<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div><div class='icon i5'>💰</div><div class='icon i6'>💸</div><div class='icon i7'>🪙</div><div class='icon i8'>💎</div>
+<section id='hero'><div class='brand-title'><img class='brand-logo' src='data:image/png;base64,{LOGO_DATA}' alt='Logo NB AI'><h1>NeoBank Digital <span class='accent'>AI Assistant</span></h1></div>
 <p>Asistente documental con inteligencia artificial para seguridad, privacidad, cuentas, tarjetas, transferencias, límites y comisiones.</p>
 <strong style='color:#ffad5e'>● Sistema documental activo</strong></section>"""
 
@@ -93,7 +97,7 @@ with gr.Blocks(css=CSS, theme=gr.themes.Soft(primary_hue="orange", secondary_hue
         question = gr.Textbox(placeholder="Consultá sobre cuentas, tarjetas, seguridad o políticas…", show_label=False, scale=7)
         send = gr.Button("Enviar ➜", variant="primary", scale=1)
         clear = gr.Button("↻ Nueva", scale=1)
-    gr.Markdown("**Preguntas sugeridas**")
+    gr.HTML("<div class='quick-title'><span class='spark'>✦</span><span>Consultas rápidas</span></div>")
     with gr.Row():
         examples = [
             gr.Button("¿Cuánto cuesta reponer una tarjeta?"),
@@ -109,6 +113,8 @@ with gr.Blocks(css=CSS, theme=gr.themes.Soft(primary_hue="orange", secondary_hue
 
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT","8080")))
+
+
 
 
 
