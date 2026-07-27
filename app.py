@@ -67,23 +67,26 @@ CONTEXTO:
     return history, ""
 
 CSS = """
-:root{--violet:#7c3aed;--orange:#ff8a1f;--ink:#100719}
-.gradio-container{max-width:1040px!important;margin:auto!important;background:transparent!important}
-body{background:radial-gradient(circle at 75% 0,#34133b 0,#13071e 46%,#09030f 100%)!important;color:#fff}
-#hero{background:linear-gradient(135deg,rgba(85,29,122,.92),rgba(88,36,58,.82));border:1px solid #a54d54;border-radius:26px;padding:28px;box-shadow:0 20px 70px #0008}
-#hero h1{font-size:clamp(28px,4vw,46px);margin:0}.accent{color:#ff8a1f}
-#chat{border:1px solid #694879;border-radius:22px;background:#111c34!important}
-#composer{position:sticky;bottom:10px;z-index:5;background:#170923e8;padding:10px;border-radius:18px}
-.icon{position:fixed;z-index:-1;opacity:.2;font-size:25px;animation:float 12s ease-in-out infinite}
-.i1{left:5%;top:20%}.i2{right:8%;top:40%;animation-delay:-3s}.i3{left:12%;bottom:10%;animation-delay:-6s}.i4{right:20%;bottom:8%;animation-delay:-9s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-45px) rotate(18deg)}}
+:root{--violet:#8b5cf6;--orange:#ff8126;--ink:#100719;--panel:rgba(24,13,38,.88)}
+html,body{min-height:100%;background:radial-gradient(circle at 15% 0,#32164f 0,transparent 38%),radial-gradient(circle at 90% 10%,#46202e 0,transparent 34%),linear-gradient(160deg,#100719 0%,#08040d 100%)!important;color:#fff}
+.gradio-container{position:relative;z-index:2;max-width:1120px!important;margin:auto!important;padding:26px!important;background:transparent!important}
+#hero{background:linear-gradient(135deg,rgba(82,31,121,.94),rgba(92,37,61,.9));border:1px solid rgba(255,129,38,.48);border-radius:26px;padding:30px 34px;box-shadow:0 24px 80px #0009,0 0 45px rgba(139,92,246,.15);backdrop-filter:blur(18px)}
+#hero h1{font-size:clamp(30px,4vw,48px);margin:0 0 8px}.accent{color:var(--orange)}
+#chat{border:1px solid rgba(139,92,246,.48)!important;border-radius:22px!important;background:linear-gradient(160deg,rgba(18,29,52,.95),rgba(17,10,28,.95))!important;box-shadow:0 18px 55px #0007}
+#composer{position:sticky;bottom:10px;z-index:6;background:rgba(25,9,38,.94);border:1px solid rgba(139,92,246,.3);padding:11px;border-radius:18px;box-shadow:0 14px 40px #0008;backdrop-filter:blur(16px)}
+#composer button.primary{background:linear-gradient(135deg,#ff8a1f,#f05a0c)!important;border:none!important;color:white!important}
+button{border-radius:12px!important;border-color:rgba(139,92,246,.42)!important;background:linear-gradient(145deg,rgba(67,43,86,.95),rgba(37,26,53,.95))!important;color:#fff!important}
+button:hover{border-color:var(--orange)!important;transform:translateY(-1px)}
+.icon{position:fixed;z-index:1;pointer-events:none;opacity:.28;font-size:clamp(18px,2vw,30px);filter:drop-shadow(0 6px 10px #0009);animation:float 16s ease-in-out infinite}
+.i1{left:4%;top:18%}.i2{right:7%;top:28%;animation-delay:-3s}.i3{left:10%;bottom:12%;animation-delay:-6s}.i4{right:18%;bottom:10%;animation-delay:-9s}.i5{left:42%;top:8%;animation-delay:-11s}.i6{right:38%;bottom:4%;animation-delay:-13s}.i7{left:2%;top:58%;animation-delay:-5s}.i8{right:3%;top:64%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(38px,-55px,0) rotate(14deg)}70%{transform:translate3d(-22px,-22px,0) rotate(-10deg)}}
 """
-HEADER = """<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div>
+HEADER = """<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div><div class='icon i5'>💰</div><div class='icon i6'>💸</div><div class='icon i7'>🪙</div><div class='icon i8'>💎</div>
 <section id='hero'><h1>🏦 NeoBank Digital <span class='accent'>AI Assistant</span></h1>
 <p>Asistente documental con inteligencia artificial para seguridad, privacidad, cuentas, tarjetas, transferencias, límites y comisiones.</p>
 <strong style='color:#ffad5e'>● Sistema documental activo</strong></section>"""
 
-with gr.Blocks(css=CSS, title="NeoBank Digital AI Assistant") as demo:
+with gr.Blocks(css=CSS, theme=gr.themes.Soft(primary_hue="orange", secondary_hue="violet", neutral_hue="slate"), title="NeoBank Digital AI Assistant") as demo:
     gr.HTML(HEADER)
     chatbot = gr.Chatbot(height=320, elem_id="chat", label=None, show_label=False, placeholder="Escribí tu consulta o elegí una pregunta sugerida.")
     with gr.Row(elem_id="composer"):
@@ -106,5 +109,6 @@ with gr.Blocks(css=CSS, title="NeoBank Digital AI Assistant") as demo:
 
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT","8080")))
+
 
 
