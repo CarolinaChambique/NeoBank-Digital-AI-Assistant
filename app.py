@@ -85,7 +85,7 @@ HEADER = """<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div c
 
 with gr.Blocks(css=CSS, title="NeoBank Digital AI Assistant") as demo:
     gr.HTML(HEADER)
-    chatbot = gr.Chatbot(height=320, elem_id="chat", label=$null, show_label=False, placeholder="Escribí tu consulta o elegí una pregunta sugerida.")
+    chatbot = gr.Chatbot(height=320, elem_id="chat", label=None, show_label=False, placeholder="Escribí tu consulta o elegí una pregunta sugerida.")
     with gr.Row(elem_id="composer"):
         question = gr.Textbox(placeholder="Consultá sobre cuentas, tarjetas, seguridad o políticas…", show_label=False, scale=7)
         send = gr.Button("Enviar ➜", variant="primary", scale=1)
@@ -106,4 +106,5 @@ with gr.Blocks(css=CSS, title="NeoBank Digital AI Assistant") as demo:
 
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT","8080")))
+
 
