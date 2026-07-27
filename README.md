@@ -79,3 +79,10 @@ Cloud Run construye el Dockerfile, inyecta el secreto en ejecución y entrega un
 ## Alcance académico
 
 NeoBank Digital es una organización ficticia. El proyecto es educativo, no representa a un banco real ni ofrece asesoramiento financiero.
+
+## Aplicación desplegada
+
+URL pública: https://neobank-ai-assistant-172259427320.us-central1.run.app
+
+![Deploy en Google Cloud Run](evidencias/deploy_google_cloud.png)
+
