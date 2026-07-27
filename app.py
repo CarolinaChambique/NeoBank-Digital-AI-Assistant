@@ -81,11 +81,17 @@ html,body{min-height:100%;background:radial-gradient(circle at 15% 0,#32164f 0,t
 #composer button.primary{background:linear-gradient(135deg,#ff8a1f,#f05a0c)!important;border:none!important;color:white!important}
 button{border-radius:12px!important;border-color:rgba(139,92,246,.42)!important;background:linear-gradient(145deg,rgba(67,43,86,.95),rgba(37,26,53,.95))!important;color:#fff!important}
 button:hover{border-color:var(--orange)!important;transform:translateY(-1px)}
+#intro-screen{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 22% 18%,#3d1764 0,transparent 35%),radial-gradient(circle at 82% 28%,#5c253d 0,transparent 32%),linear-gradient(145deg,#100719,#08040d);opacity:1;visibility:visible}
+#intro-screen.intro-active{animation:introExit .75s ease 4.8s forwards}
+.intro-content{position:relative;z-index:2;width:min(620px,86vw);padding:42px;text-align:center;border:1px solid rgba(255,129,38,.4);border-radius:30px;background:linear-gradient(145deg,rgba(73,28,109,.8),rgba(34,15,48,.88));box-shadow:0 30px 90px #000b;backdrop-filter:blur(18px)}
+.intro-logo{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 14px 28px #0008);animation:introPulse 1.7s ease-in-out infinite}.intro-content h2{margin:10px 0 8px;font-size:clamp(30px,5vw,48px)}.intro-content h2 span{color:var(--orange)}.intro-content p{margin:0 0 24px;color:#eadff3;font-size:18px}.intro-content small{display:block;margin-top:14px;color:#d4c2df}.loadbar{height:7px;overflow:hidden;border-radius:99px;background:#170b22}.loadbar span{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#4da3ff,#8b5cf6,#ff8126);animation:loadMove 1.25s ease-in-out infinite}.intro-orbit{position:absolute;opacity:.38;font-size:30px;animation:float 6s ease-in-out infinite}.o1{left:9%;top:20%}.o2{right:12%;top:24%;animation-delay:-2s}.o3{left:16%;bottom:17%;animation-delay:-4s}.o4{right:15%;bottom:14%;animation-delay:-1s}
+@keyframes introPulse{50%{transform:scale(1.06);filter:drop-shadow(0 16px 32px rgba(77,163,255,.45))}}@keyframes loadMove{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}@keyframes introExit{to{opacity:0;visibility:hidden;pointer-events:none}}
 .icon{position:fixed;z-index:1;pointer-events:none;opacity:.28;font-size:clamp(18px,2vw,30px);filter:drop-shadow(0 6px 10px #0009);animation:float 16s ease-in-out infinite}
 .i1{left:4%;top:18%}.i2{right:7%;top:28%;animation-delay:-3s}.i3{left:10%;bottom:12%;animation-delay:-6s}.i4{right:18%;bottom:10%;animation-delay:-9s}.i5{left:42%;top:8%;animation-delay:-11s}.i6{right:38%;bottom:4%;animation-delay:-13s}.i7{left:2%;top:58%;animation-delay:-5s}.i8{right:3%;top:64%;animation-delay:-8s}
 @keyframes float{0%,100%{transform:translate3d(0,0,0) rotate(0)}35%{transform:translate3d(38px,-55px,0) rotate(14deg)}70%{transform:translate3d(-22px,-22px,0) rotate(-10deg)}}
 """
-HEADER = f"""<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div><div class='icon i5'>💰</div><div class='icon i6'>💸</div><div class='icon i7'>🪙</div><div class='icon i8'>💎</div>
+HEADER = f"""<div id='intro-screen'><span class='intro-orbit o1'>💳</span><span class='intro-orbit o2'>🔐</span><span class='intro-orbit o3'>📊</span><span class='intro-orbit o4'>💎</span><div class='intro-content'><img class='intro-logo' src='data:image/png;base64,{LOGO_DATA}' alt='Logo NB AI'><h2>NeoBank Digital <span>AI</span></h2><p>Preparando el asistente documental inteligente</p><div class='loadbar'><span></span></div><small>Cargando documentos · Inicializando RAG · Verificando seguridad</small></div></div>
+<div class='icon i1'>🏦</div><div class='icon i2'>💳</div><div class='icon i3'>🔐</div><div class='icon i4'>📊</div><div class='icon i5'>💰</div><div class='icon i6'>💸</div><div class='icon i7'>🪙</div><div class='icon i8'>💎</div>
 <section id='hero'><div class='brand-title'><img class='brand-logo' src='data:image/png;base64,{LOGO_DATA}' alt='Logo NB AI'><h1>NeoBank Digital <span class='accent'>AI Assistant</span></h1></div>
 <p>Asistente documental con inteligencia artificial para seguridad, privacidad, cuentas, tarjetas, transferencias, límites y comisiones.</p>
 <strong style='color:#ffad5e'>● Sistema documental activo</strong></section>"""
@@ -111,8 +117,14 @@ with gr.Blocks(css=CSS, theme=gr.themes.Soft(primary_hue="orange", secondary_hue
     for b in examples:
         b.click(lambda x=b.value:x,None,question).then(responder,[question,chatbot],[chatbot,question])
 
+    demo.load(fn=None, js="""() => { const intro = document.getElementById('intro-screen'); if (intro) { intro.classList.remove('intro-active'); requestAnimationFrame(() => intro.classList.add('intro-active')); } }""")
+
 if __name__ == "__main__":
     demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT","8080")))
+
+
+
+
 
 
 
